@@ -1,0 +1,16 @@
+{
+  "title": "FairSDG: a fairness-aware benchmark for health (SDG 3) and education (SDG 4) prediction tasks",
+  "upload_type": "software",
+  "description": "<p>Code and result tables for the FairSDG benchmark, which audits the equity of machine learning models for health and education prediction tasks aligned with Sustainable Development Goals 3 and 4. It provides task definitions for three public datasets (Diabetes 130-US hospitals, the Open University Learning Analytics Dataset and the UCI Student Performance data), subgroup definitions including intersectional and leave-one-region-out evaluation, a metric suite (Equity Gap Index, Worst-Group Utility Ratio, Equity-Adjusted Utility) with bootstrap and permutation baselines, and scripts to reproduce all reported analyses.</p><p>The source datasets are not redistributed and must be obtained from their original providers. The benchmark must not be used to certify a system as fair for deployment or to make decisions about individuals.</p>",
+  "creators": [
+    {
+      "name": "Reddy, M. Purushotham",
+      "affiliation": "Koneru Lakshmaiah Education Foundation, Hyderabad Campus, India"
+    }
+  ],
+  "keywords": ["algorithmic fairness", "Sustainable Development Goals", "benchmark", "health equity", "learning analytics", "intersectionality", "distribution shift"],
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0"
+}

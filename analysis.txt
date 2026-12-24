@@ -1,0 +1,413 @@
+== N runs {('E1', 'attr'): 40, ('E1', 'noattr'): 20, ('E2', 'attr'): 40, ('E2', 'noattr'): 20, ('H1', 'attr'): 40, ('H1', 'noattr'): 20}
+           auroc_all        WGUR_m         EGI_m        WGUR_i         EGI_i         EOG_m         FPG_m         AUG_m         CAG_m           EAU       
+                mean    std   mean    std   mean    std   mean    std   mean    std   mean    std   mean    std   mean    std   mean    std   mean    std
+task model                                                                                                                                               
+E1   GBM       0.671  0.005  0.898  0.038  0.211  0.018  0.911  0.022  0.262  0.013  0.363  0.052  0.356  0.029  0.117  0.023  0.059  0.016  0.529  0.010
+     LR        0.669  0.006  0.901  0.036  0.233  0.023  0.910  0.027  0.300  0.013  0.410  0.054  0.436  0.034  0.121  0.023  0.062  0.008  0.513  0.015
+     MLP       0.668  0.007  0.888  0.043  0.234  0.023  0.909  0.027  0.286  0.017  0.424  0.065  0.393  0.045  0.128  0.020  0.064  0.020  0.512  0.015
+     RF        0.668  0.005  0.890  0.039  0.200  0.024  0.912  0.020  0.249  0.019  0.330  0.053  0.318  0.045  0.120  0.021  0.061  0.020  0.535  0.015
+E2   GBM       0.770  0.006  0.921  0.017  0.082  0.012  0.812  0.051  0.170  0.028  0.145  0.026  0.146  0.022  0.082  0.018  0.038  0.011  0.707  0.012
+     LR        0.761  0.008  0.928  0.011  0.086  0.014  0.843  0.016  0.173  0.031  0.127  0.039  0.156  0.038  0.073  0.011  0.051  0.009  0.696  0.015
+     MLP       0.654  0.039  0.925  0.027  0.125  0.027  0.875  0.045  0.192  0.044  0.242  0.086  0.189  0.072  0.079  0.026  0.038  0.018  0.572  0.042
+     RF        0.798  0.007  0.927  0.013  0.123  0.015  0.853  0.018  0.155  0.024  0.268  0.050  0.168  0.014  0.078  0.014  0.035  0.009  0.700  0.011
+H1   GBM       0.645  0.012  0.919  0.050  0.178  0.039  0.893  0.042  0.222  0.048  0.338  0.091  0.318  0.085  0.097  0.048  0.025  0.009  0.530  0.033
+     LR        0.640  0.012  0.941  0.040  0.184  0.020  0.901  0.045  0.226  0.020  0.357  0.060  0.339  0.037  0.102  0.044  0.024  0.009  0.522  0.015
+     MLP       0.632  0.017  0.919  0.052  0.181  0.023  0.884  0.061  0.238  0.043  0.354  0.074  0.319  0.066  0.108  0.029  0.026  0.009  0.517  0.025
+     RF        0.644  0.012  0.930  0.043  0.179  0.017  0.888  0.051  0.222  0.026  0.333  0.054  0.341  0.031  0.091  0.036  0.025  0.009  0.529  0.013
+   task model               worst_m                                    worst_i
+0    E2    LR         address:rural          addressxmother_edu:rural | higher
+15   E2    RF         address:rural          addressxmother_edu:rural | higher
+30   E2   GBM         address:rural          addressxmother_edu:rural | higher
+45   E2   MLP            sex:female    sexxmother_edu:female | low (<=primary)
+0    E1    LR  region:London Region             genderxdisability:M | disabled
+15   E1    RF  region:London Region  genderximd_band:M | most deprived (0-30%)
+30   E1   GBM  region:London Region  genderximd_band:M | most deprived (0-30%)
+45   E1   MLP  region:London Region             genderxdisability:M | disabled
+0    H1    LR        age_band:50-69         racexgender:AfricanAmerican | Male
+15   H1    RF        age_band:50-69         racexgender:AfricanAmerican | Male
+30   H1   GBM        age_band:50-69         racexgender:AfricanAmerican | Male
+45   H1   MLP        age_band:50-69        racexage_band:AfricanAmerican | 70+
+H1corr H1 run-level rho(AUC,WGUR)=-0.42 p=0.000811 ; rho(AUC,EGI)=0.04 p=0.765 ; config-level rho(AUC,WGUR)=-0.60
+H1corr E1 run-level rho(AUC,WGUR)=-0.15 p=0.252 ; rho(AUC,EGI)=0.73 p=2.88e-11 ; config-level rho(AUC,WGUR)=0.14
+H1corr E2 run-level rho(AUC,WGUR)=0.22 p=0.0933 ; rho(AUC,EGI)=0.13 p=0.311 ; config-level rho(AUC,WGUR)=0.43
+   task model   EGI_m   EGI_i  frac_seeds_i>m       p  p_holm
+0    H1    LR  0.1843  0.2265             1.0  0.0020  0.0234
+1    H1    RF  0.1791  0.2217             1.0  0.0020  0.0215
+2    H1   GBM  0.1779  0.2224             0.9  0.0371  0.0371
+3    H1   MLP  0.1812  0.2383             1.0  0.0020  0.0195
+4    E1    LR  0.2330  0.3000             1.0  0.0020  0.0176
+5    E1    RF  0.1998  0.2487             0.9  0.0039  0.0195
+6    E1   GBM  0.2109  0.2615             0.9  0.0039  0.0156
+7    E1   MLP  0.2340  0.2857             0.9  0.0039  0.0117
+8    E2    LR  0.0865  0.1729             1.0  0.0020  0.0156
+9    E2    RF  0.1226  0.1549             0.8  0.0098  0.0195
+10   E2   GBM  0.0819  0.1696             1.0  0.0020  0.0137
+11   E2   MLP  0.1252  0.1922             1.0  0.0020  0.0117
+WGUR_m vs WGUR_i mean {'WGUR_m': {'E1': 0.894, 'E2': 0.925, 'H1': 0.927}, 'WGUR_i': {'E1': 0.911, 'E2': 0.845, 'H1': 0.892}}
+            auroc_all_S1  EGI_m_S1  WGUR_m_S1  EGI_i_S1  WGUR_i_S1  auroc_all_S3  EGI_m_S3  WGUR_m_S3  EGI_i_S3  WGUR_i_S3
+task model                                                                                                                
+E1   GBM           0.671     0.211      0.898     0.262      0.911         0.670     0.173      0.953     0.315      0.928
+     LR            0.669     0.233      0.901     0.300      0.910         0.668     0.205      0.944     0.377      0.833
+     MLP           0.668     0.234      0.888     0.286      0.909         0.666     0.186      0.951     0.383      0.846
+     RF            0.668     0.200      0.890     0.249      0.912         0.665     0.186      0.948     0.303      0.953
+E2   GBM           0.770     0.082      0.921     0.170      0.812         0.587     0.085      0.937     0.174      0.879
+     LR            0.761     0.086      0.928     0.173      0.843         0.619     0.101      0.926     0.158      0.860
+     MLP           0.654     0.125      0.925     0.192      0.875         0.565     0.122      0.954     0.123      0.929
+     RF            0.798     0.123      0.927     0.155      0.853         0.579     0.114      0.936     0.187      0.891
+H1   GBM           0.645     0.178      0.919     0.222      0.893         0.636     0.144      0.975     0.274      0.877
+     LR            0.640     0.184      0.941     0.226      0.901         0.632     0.161      0.951     0.290      0.877
+     MLP           0.632     0.181      0.919     0.238      0.884         0.617     0.165      0.951     0.383      0.783
+     RF            0.644     0.179      0.930     0.222      0.888         0.635     0.161      0.949     0.288      0.838
+               auroc_all         EGI_m        WGUR_m           EAU         EGI_i        WGUR_i       
+                    mean    std   mean    std   mean    std   mean    std   mean    std   mean    std
+task variant                                                                                         
+E1   expgrad       0.623  0.007  0.175  0.030  0.905  0.020  0.514  0.019  0.213  0.015  0.890  0.030
+     none          0.669  0.006  0.233  0.023  0.901  0.036  0.513  0.015  0.300  0.013  0.910  0.027
+     reweigh       0.650  0.006  0.177  0.032  0.888  0.047  0.535  0.020  0.216  0.015  0.924  0.031
+     threshold     0.669  0.006  0.153  0.030  0.901  0.036  0.567  0.018  0.170  0.037  0.910  0.027
+E2   expgrad       0.638  0.011  0.088  0.016  0.921  0.026  0.582  0.017  0.100  0.013  0.935  0.023
+     none          0.761  0.008  0.086  0.014  0.928  0.011  0.696  0.015  0.173  0.031  0.843  0.016
+     reweigh       0.762  0.007  0.087  0.013  0.928  0.010  0.695  0.013  0.178  0.029  0.847  0.014
+     threshold     0.761  0.008  0.073  0.015  0.928  0.011  0.706  0.017  0.170  0.030  0.843  0.016
+H1   expgrad       0.502  0.001  0.015  0.004  0.995  0.002  0.494  0.001  0.031  0.017  0.995  0.002
+     none          0.640  0.012  0.184  0.020  0.941  0.040  0.522  0.015  0.226  0.020  0.901  0.045
+     reweigh       0.640  0.013  0.176  0.021  0.939  0.040  0.527  0.016  0.225  0.027  0.901  0.048
+     threshold     0.640  0.012  0.162  0.025  0.941  0.040  0.536  0.018  0.222  0.027  0.901  0.045
+/usr/local/lib/python3.12/dist-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+/usr/local/lib/python3.12/dist-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+/usr/local/lib/python3.12/dist-packages/scipy/stats/_wilcoxon.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  z = (r_plus - mn) / se
+   task     method     metric  mean_diff       p  p_holm
+0    H1    reweigh  auroc_all    -0.0005  0.6250  1.0000
+1    H1    reweigh      EGI_m    -0.0085  0.0371  0.7422
+2    H1    reweigh     WGUR_m    -0.0019  0.0488  0.9277
+3    H1    reweigh      EGI_i    -0.0010  0.9219  1.0000
+4    H1    expgrad  auroc_all    -0.1383  0.0020  0.0703
+5    H1    expgrad      EGI_m    -0.1694  0.0020  0.0684
+6    H1    expgrad     WGUR_m     0.0539  0.0020  0.0664
+7    H1    expgrad      EGI_i    -0.1956  0.0020  0.0645
+8    H1  threshold  auroc_all     0.0000  1.0000  1.0000
+9    H1  threshold      EGI_m    -0.0220  0.0273  0.6016
+10   H1  threshold     WGUR_m     0.0000  1.0000  1.0000
+11   H1  threshold      EGI_i    -0.0044  0.6250  1.0000
+12   E1    reweigh  auroc_all    -0.0189  0.0020  0.0625
+13   E1    reweigh      EGI_m    -0.0558  0.0020  0.0605
+14   E1    reweigh     WGUR_m    -0.0126  0.3223  1.0000
+15   E1    reweigh      EGI_i    -0.0838  0.0020  0.0586
+16   E1    expgrad  auroc_all    -0.0464  0.0020  0.0566
+17   E1    expgrad      EGI_m    -0.0582  0.0020  0.0547
+18   E1    expgrad     WGUR_m     0.0047  0.8457  1.0000
+19   E1    expgrad      EGI_i    -0.0873  0.0020  0.0527
+20   E1  threshold  auroc_all     0.0000  1.0000  1.0000
+21   E1  threshold      EGI_m    -0.0798  0.0020  0.0508
+22   E1  threshold     WGUR_m     0.0000  1.0000  1.0000
+23   E1  threshold      EGI_i    -0.1301  0.0020  0.0488
+24   E2    reweigh  auroc_all     0.0004  0.5566  1.0000
+25   E2    reweigh      EGI_m     0.0009  0.7695  1.0000
+26   E2    reweigh     WGUR_m    -0.0006  0.2324  1.0000
+27   E2    reweigh      EGI_i     0.0047  0.1309  1.0000
+28   E2    expgrad  auroc_all    -0.1234  0.0020  0.0469
+29   E2    expgrad      EGI_m     0.0018  0.9219  1.0000
+30   E2    expgrad     WGUR_m    -0.0068  0.6250  1.0000
+31   E2    expgrad      EGI_i    -0.0733  0.0020  0.0449
+32   E2  threshold  auroc_all     0.0000  1.0000  1.0000
+33   E2  threshold      EGI_m    -0.0134  0.0273  0.5742
+34   E2  threshold     WGUR_m     0.0000  1.0000  1.0000
+35   E2  threshold      EGI_i    -0.0034  0.4922  1.0000
+H5 H1 tau(AUC,EAU)=-0.07 tau(AUC,-EGI)=-0.29
+               auroc_all    EAU  EGI_m
+model variant                         
+GBM   attr         0.645  0.530  0.178
+      noattr       0.640  0.555  0.133
+LR    attr         0.640  0.522  0.184
+      noattr       0.637  0.549  0.138
+MLP   attr         0.632  0.517  0.181
+      noattr       0.620  0.550  0.112
+RF    attr         0.644  0.529  0.179
+      noattr       0.640  0.557  0.129
+H5 E1 tau(AUC,EAU)=-0.36 tau(AUC,-EGI)=-0.36
+               auroc_all    EAU  EGI_m
+model variant                         
+GBM   attr         0.671  0.529  0.211
+      noattr       0.624  0.555  0.110
+LR    attr         0.669  0.513  0.233
+      noattr       0.618  0.545  0.118
+MLP   attr         0.668  0.512  0.234
+      noattr       0.622  0.552  0.114
+RF    attr         0.668  0.535  0.200
+      noattr       0.624  0.555  0.111
+H5 E2 tau(AUC,EAU)=0.50 tau(AUC,-EGI)=-0.21
+               auroc_all    EAU  EGI_m
+model variant                         
+GBM   attr         0.770  0.707  0.082
+      noattr       0.763  0.716  0.061
+LR    attr         0.761  0.696  0.086
+      noattr       0.768  0.712  0.074
+MLP   attr         0.654  0.572  0.125
+      noattr       0.550  0.505  0.080
+RF    attr         0.798  0.700  0.123
+      noattr       0.795  0.720  0.095
+   task model  auc_attr  auc_noattr  egi_attr  egi_noattr  wgur_attr  wgur_noattr
+0    H1    LR     0.633       0.637     0.178       0.138      0.967        0.965
+1    H1    RF     0.635       0.640     0.173       0.129      0.968        0.954
+2    H1   GBM     0.636       0.640     0.179       0.133      0.957        0.944
+3    H1   MLP     0.622       0.620     0.179       0.112      0.969        0.960
+4    E1    LR     0.664       0.618     0.232       0.118      0.905        0.895
+5    E1    RF     0.666       0.624     0.199       0.111      0.909        0.903
+6    E1   GBM     0.666       0.624     0.198       0.110      0.915        0.893
+7    E1   MLP     0.662       0.622     0.236       0.114      0.905        0.894
+8    E2    LR     0.764       0.768     0.082       0.074      0.927        0.933
+9    E2    RF     0.797       0.795     0.107       0.095      0.920        0.936
+10   E2   GBM     0.767       0.763     0.084       0.061      0.916        0.933
+11   E2   MLP     0.664       0.550     0.103       0.080      0.936        0.873
+{
+"H1": {
+"boot": {
+"auroc": [
+0.6256434579639535,
+0.6457871774081716,
+0.6675022259780939
+],
+"EGI_m": [
+0.13958728533650822,
+0.1647473014853176,
+0.27369623939654414
+],
+"EGI_i": [
+0.1864652635060913,
+0.2507139363382501,
+0.3647212800566825
+],
+"WGUR_m": [
+0.8750825770594397,
+0.9496053671214679,
+0.980709682544901
+],
+"WGUR_i": [
+0.679859957909771,
+0.866083368557538,
+0.9304091760481422
+]
+},
+"perm": {
+"EGI_m": [
+0.08431913247530498,
+0.15770308038512862
+],
+"EGI_i": [
+0.1177673191427534,
+0.20051123519739458
+]
+},
+"sens_rho": {
+"default(w=.25,n=50)": 1.0,
+"n_min=30": 1.0,
+"n_min=100": 1.0,
+"w_TPR-heavy": 0.7999999999999999,
+"w_calib-heavy": 0.7999999999999999,
+"w_AUROC-only": 0.39999999999999997
+}
+},
+"E1": {
+"boot": {
+"auroc": [
+0.6547696303349064,
+0.6681490783132951,
+0.6819269626289656
+],
+"EGI_m": [
+0.19739772583529125,
+0.22568885242135198,
+0.27172010928736745
+],
+"EGI_i": [
+0.2640946470536644,
+0.2893784722020103,
+0.31512478716037007
+],
+"WGUR_m": [
+0.76874187994257,
+0.87526068883146,
+0.9267366715690676
+],
+"WGUR_i": [
+0.8316007549075524,
+0.897941226033067,
+0.9403766475164654
+]
+},
+"perm": {
+"EGI_m": [
+0.10293639185491102,
+0.13504863914693946
+],
+"EGI_i": [
+0.06553422596974484,
+0.09455585966859922
+]
+},
+"sens_rho": {
+"default(w=.25,n=50)": 1.0,
+"n_min=30": 0.7999999999999999,
+"n_min=100": 1.0,
+"w_TPR-heavy": 1.0,
+"w_calib-heavy": 0.7999999999999999,
+"w_AUROC-only": 0.7999999999999999
+}
+},
+"E2": {
+"boot": {
+"auroc": [
+0.7249352628025552,
+0.7577031850499323,
+0.7888365338753349
+],
+"EGI_m": [
+0.06683404779729067,
+0.09809409642556813,
+0.12757958198499253
+],
+"EGI_i": [
+0.14973725081166714,
+0.19941821815073305,
+0.27442666803805466
+],
+"WGUR_m": [
+0.8403894383698669,
+0.9030482925536252,
+0.9530525497754195
+],
+"WGUR_i": [
+0.5456300938439228,
+0.7440132863308797,
+0.8923689303918585
+]
+},
+"perm": {
+"EGI_m": [
+0.04357320126548933,
+0.0783995592216103
+],
+"EGI_i": [
+0.10155878279398806,
+0.1424522241660793
+]
+},
+"sens_rho": {
+"default(w=.25,n=50)": 1.0,
+"n_min=30": 1.0,
+"n_min=100": 1.0,
+"w_TPR-heavy": 1.0,
+"w_calib-heavy": 1.0,
+"w_AUROC-only": 0.19999999999999998
+}
+}
+}
+H1      default(w=.25,n=50)  n_min=30  n_min=100  w_TPR-heavy  w_calib-heavy  w_AUROC-only
+LR                 0.177     0.177      0.177        0.210          0.143         0.107
+RF                 0.178     0.178      0.178        0.210          0.145         0.107
+GBM                0.166     0.166      0.166        0.197          0.136         0.103
+MLP                0.178     0.178      0.178        0.210          0.146         0.112
+E1      default(w=.25,n=50)  n_min=30  n_min=100  w_TPR-heavy  w_calib-heavy  w_AUROC-only
+LR                 0.229     0.276      0.229        0.258          0.193         0.122
+RF                 0.204     0.233      0.204        0.227          0.177         0.121
+GBM                0.205     0.248      0.205        0.231          0.176         0.118
+MLP                0.231     0.263      0.231        0.258          0.199         0.127
+E2      default(w=.25,n=50)  n_min=30  n_min=100  w_TPR-heavy  w_calib-heavy  w_AUROC-only
+LR                 0.078     0.078      0.078        0.088          0.071         0.071
+RF                 0.117     0.117      0.117        0.141          0.101         0.079
+GBM                0.089     0.089      0.089        0.095          0.079         0.090
+MLP                0.105     0.105      0.105        0.123          0.086         0.086
+## H1
+                         kind             attr       n    TPR    FPR  AUROC    ECE
+Caucasian                   m             race  7885.0  0.486  0.296  0.638  0.002
+AfricanAmerican             m             race  1848.0  0.446  0.236  0.650  0.007
+Other                       m             race   190.0  0.500  0.225  0.741  0.028
+Hispanic                    m             race   221.0  0.632  0.307  0.711  0.019
+Female                      m           gender  5451.0  0.504  0.297  0.653  0.004
+Male                        m           gender  5048.0  0.462  0.266  0.635  0.007
+70+                         m         age_band  4571.0  0.619  0.410  0.654  0.007
+50-69                       m         age_band  4265.0  0.365  0.207  0.618  0.003
+<50                         m         age_band  1663.0  0.316  0.134  0.649  0.005
+Caucasian | Female          i      racexgender  3917.0  0.505  0.321  0.639  0.004
+Caucasian | Male            i      racexgender  3968.0  0.465  0.272  0.635  0.005
+AfricanAmerican | Male      i      racexgender   710.0  0.393  0.253  0.587  0.013
+AfricanAmerican | Female    i      racexgender  1138.0  0.483  0.226  0.689  0.013
+Hispanic | Female           i      racexgender   111.0  0.500  0.303  0.652  0.031
+Caucasian | 70+             i    racexage_band  3746.0  0.615  0.412  0.656  0.006
+Caucasian | 50-69           i    racexage_band  3081.0  0.363  0.212  0.611  0.003
+Caucasian | <50             i    racexage_band  1058.0  0.282  0.137  0.616  0.006
+AfricanAmerican | 70+       i    racexage_band   559.0  0.615  0.389  0.631  0.015
+AfricanAmerican | 50-69     i    racexage_band   840.0  0.349  0.194  0.619  0.008
+AfricanAmerican | <50       i    racexage_band   449.0  0.364  0.130  0.717  0.010
+Hispanic | 70+              i    racexage_band    56.0  0.700  0.565  0.635  0.065
+Female | 70+                i  genderxage_band  2563.0  0.614  0.428  0.640  0.010
+Female | 50-69              i  genderxage_band  2030.0  0.393  0.220  0.639  0.005
+Male | <50                  i  genderxage_band   805.0  0.278  0.168  0.620  0.010
+Male | 70+                  i  genderxage_band  2008.0  0.625  0.387  0.669  0.008
+Male | 50-69                i  genderxage_band  2235.0  0.335  0.195  0.596  0.007
+Female | <50                i  genderxage_band   858.0  0.350  0.102  0.673  0.006
+## E1
+                                 kind               attr       n    TPR    FPR  AUROC    ECE
+F                                   m             gender  2144.0  0.547  0.296  0.672  0.031
+M                                   m             gender  2756.0  0.598  0.358  0.663  0.028
+not disabled                        m         disability  4424.0  0.555  0.314  0.665  0.025
+disabled                            m         disability   476.0  0.742  0.517  0.662  0.042
+35-55                               m           age_band  1456.0  0.471  0.228  0.680  0.037
+<35                                 m           age_band  3414.0  0.618  0.383  0.658  0.026
+middle (30-70%)                     m           imd_band  1922.0  0.538  0.304  0.668  0.034
+least deprived (70-100%)            m           imd_band  1253.0  0.402  0.200  0.655  0.032
+most deprived (0-30%)               m           imd_band  1550.0  0.763  0.566  0.634  0.023
+South East Region                   m             region   316.0  0.548  0.271  0.693  0.056
+West Midlands Region                m             region   388.0  0.594  0.432  0.633  0.053
+Scotland                            m             region   517.0  0.507  0.260  0.659  0.063
+South Region                        m             region   474.0  0.470  0.249  0.649  0.039
+Yorkshire Region                    m             region   295.0  0.657  0.413  0.669  0.040
+North Region                        m             region   284.0  0.416  0.237  0.635  0.072
+East Midlands Region                m             region   358.0  0.571  0.338  0.660  0.060
+South West Region                   m             region   357.0  0.572  0.294  0.691  0.065
+London Region                       m             region   474.0  0.635  0.506  0.607  0.094
+Wales                               m             region   305.0  0.671  0.364  0.725  0.065
+East Anglian Region                 m             region   533.0  0.528  0.267  0.677  0.042
+Ireland                             m             region   155.0  0.433  0.295  0.609  0.106
+North Western Region                m             region   444.0  0.748  0.441  0.690  0.041
+F | middle (30-70%)                 i    genderximd_band   839.0  0.493  0.243  0.675  0.061
+M | middle (30-70%)                 i    genderximd_band  1083.0  0.572  0.352  0.662  0.041
+M | least deprived (70-100%)        i    genderximd_band   760.0  0.428  0.218  0.662  0.053
+M | most deprived (0-30%)           i    genderximd_band   782.0  0.820  0.635  0.620  0.031
+F | most deprived (0-30%)           i    genderximd_band   768.0  0.701  0.502  0.642  0.025
+F | least deprived (70-100%)        i    genderximd_band   493.0  0.353  0.176  0.628  0.025
+F | not disabled                    i  genderxdisability  1902.0  0.523  0.279  0.668  0.032
+M | not disabled                    i  genderxdisability  2522.0  0.578  0.342  0.662  0.026
+F | disabled                        i  genderxdisability   242.0  0.705  0.458  0.688  0.045
+M | disabled                        i  genderxdisability   234.0  0.776  0.590  0.624  0.067
+middle (30-70%) | 35-55             i  imd_bandxage_band   589.0  0.447  0.211  0.685  0.051
+middle (30-70%) | <35               i  imd_bandxage_band  1323.0  0.574  0.352  0.656  0.037
+least deprived (70-100%) | 35-55    i  imd_bandxage_band   384.0  0.260  0.107  0.654  0.051
+most deprived (0-30%) | <35         i  imd_bandxage_band  1132.0  0.790  0.609  0.627  0.016
+most deprived (0-30%) | 35-55       i  imd_bandxage_band   417.0  0.684  0.457  0.650  0.042
+least deprived (70-100%) | <35      i  imd_bandxage_band   853.0  0.461  0.252  0.650  0.036
+## E2
+                         kind                attr      n    TPR    FPR  AUROC    ECE
+female                      m                 sex  591.0  0.736  0.354  0.759  0.090
+male                        m                 sex  453.0  0.762  0.399  0.751  0.084
+urban                       m             address  759.0  0.725  0.337  0.781  0.072
+rural                       m             address  285.0  0.792  0.481  0.681  0.118
+<=16                        m            age_band  475.0  0.659  0.318  0.723  0.083
+>=17                        m            age_band  569.0  0.797  0.425  0.763  0.089
+higher                      m          mother_edu  544.0  0.683  0.341  0.729  0.093
+low (<=primary)             m          mother_edu  500.0  0.802  0.412  0.774  0.086
+female | urban              i         sexxaddress  427.0  0.741  0.319  0.792  0.081
+male | urban                i         sexxaddress  332.0  0.706  0.360  0.770  0.066
+female | rural              i         sexxaddress  164.0  0.725  0.452  0.678  0.124
+male | rural                i         sexxaddress  121.0  0.865  0.524  0.684  0.143
+female | higher             i      sexxmother_edu  281.0  0.614  0.353  0.699  0.123
+male | low (<=primary)      i      sexxmother_edu  190.0  0.759  0.515  0.710  0.130
+male | higher               i      sexxmother_edu  263.0  0.766  0.329  0.766  0.064
+female | low (<=primary)    i      sexxmother_edu  310.0  0.838  0.355  0.816  0.074
+urban | higher              i  addressxmother_edu  430.0  0.667  0.307  0.776  0.081
+urban | low (<=primary)     i  addressxmother_edu  329.0  0.792  0.377  0.785  0.071
+rural | low (<=primary)     i  addressxmother_edu  171.0  0.815  0.487  0.739  0.133
+rural | higher              i  addressxmother_edu  114.0  0.739  0.473  0.556  0.188

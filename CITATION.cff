@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FairSDG: a fairness-aware benchmark for health (SDG 3) and education (SDG 4) prediction tasks"
+type: software
+authors:
+  - family-names: "Reddy"
+    given-names: "M. Purushotham"
+    affiliation: "Koneru Lakshmaiah Education Foundation, Hyderabad Campus, India"
+version: "1.0.0"
+license: MIT
+abstract: "Code and result tables for a benchmark that audits the equity of machine learning models for health and education prediction tasks aligned with SDG 3 and SDG 4, across demographic, intersectional and regional subgroups."
+keywords:
+  - algorithmic fairness
+  - Sustainable Development Goals
+  - benchmark
+  - health equity
+  - learning analytics
