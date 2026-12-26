@@ -1,4 +1,4 @@
-# Data (not redistributed)
+# Data 
 
 Download the three public datasets from their original providers, respecting their licences, and place these four files in this folder:
 
